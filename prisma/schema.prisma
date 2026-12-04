@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ensure-provider.mjs מחליף ל-postgresql כש-DATABASE_URL מתחיל ב-postgres.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Service {
+  id            String    @id
+  name          String
+  description   String
+  durationMin   Int
+  priceLabel    String
+  priceEstimate Int?
+  bookable      Boolean   @default(true)
+  active        Boolean   @default(true)
+  sortOrder     Int       @default(0)
+  bookings      Booking[]
+}
+
+model WorkingHours {
+  weekday       Int     @id
+  isOpen        Boolean
+  startMin      Int
+  endMin        Int
+  breakOn       Boolean
+  breakStartMin Int
+  breakEndMin   Int
+}
+
+model DayOff {
+  id     String @id @default(cuid())
+  date   String @unique
+  reason String @default("")
+}
+
+model Customer {
+  id          String    @id @default(cuid())
+  phone       String    @unique
+  name        String
+  notes       String    @default("")
+  tags        String    @default("")
+  noShowCount Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  bookings    Booking[]
+  messages    Message[]
+}
+
+model Booking {
+  id               String      @id @default(cuid())
+  publicCode       String      @unique
+  serviceId        String
+  service          Service     @relation(fields: [serviceId], references: [id])
+  customerId       String
+  customer         Customer    @relation(fields: [customerId], references: [id])
+  startAt          DateTime
+  endAt            DateTime
+  status           String      @default("confirmed")
+  notes            String      @default("")
+  priceEstimate    Int         @default(0)
+  source           String      @default("online")
+  googleEventId    String?
+  googleSyncStatus String      @default("pending")
+  reminder24SentAt DateTime?
+  reminder2SentAt  DateTime?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  occupancy        Occupancy[]
+
+  @@index([startAt, status])
+  @@index([customerId])
+}
+
+/// תא 10 דקות תפוס. האילוץ הייחודי על startAt הוא מנעול השעה.
+model Occupancy {
+  id        String   @id @default(cuid())
+  startAt   DateTime @unique
+  endAt     DateTime
+  kind      String
+  bookingId String?
+  booking   Booking? @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  blockId   String?
+  block     Block?   @relation(fields: [blockId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@index([blockId])
+}
+
+model Block {
+  id        String      @id @default(cuid())
+  startAt   DateTime
+  endAt     DateTime
+  reason    String      @default("")
+  createdAt DateTime    @default(now())
+  occupancy Occupancy[]
+}
+
+model ExternalBusy {
+  id            String   @id @default(cuid())
+  googleEventId String   @unique
+  startAt       DateTime
+  endAt         DateTime
+  summary       String   @default("")
+  updatedAt     DateTime @updatedAt
+
+  @@index([startAt, endAt])
+}
+
+model Message {
+  id         String    @id @default(cuid())
+  phone      String
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id])
+  direction  String
+  body       String
+  kind       String
+  template   String?
+  status     String
+  waId       String?   @unique
+  createdAt  DateTime  @default(now())
+
+  @@index([phone, createdAt])
+  @@index([status])
+}
+
+model GoogleConnection {
+  id            String    @id @default("owner")
+  accessToken   String
+  refreshToken  String
+  expiry        DateTime
+  calendarId    String    @default("primary")
+  syncToken     String?
+  channelId     String?
+  resourceId    String?
+  channelExpiry DateTime?
+  channelToken  String?
+  lastSyncAt    DateTime?
+  lastSyncError String    @default("")
+}
+
+model SyncLog {
+  id        String   @id @default(cuid())
+  provider  String
+  action    String
+  detail    String
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value String
+}
