@@ -24,6 +24,16 @@ export const CANONICAL_SERVICES: CatalogService[] = [
     sortOrder: 1,
   },
   {
+    id: "scissors",
+    name: "תספורת מספריים",
+    description: "תספורת מלאה בעבודת מספריים מדויקת",
+    durationMin: 30,
+    priceLabel: "₪120",
+    priceEstimate: 120,
+    bookable: true,
+    sortOrder: 2,
+  },
+  {
     id: "mens-beard",
     name: "תספורת וזקן",
     description: "תספורת מלאה בשילוב עיצוב, דירוג, קווי מתאר וטיפוח זקן",
@@ -31,7 +41,7 @@ export const CANONICAL_SERVICES: CatalogService[] = [
     priceLabel: "₪120–130",
     priceEstimate: 120,
     bookable: true,
-    sortOrder: 2,
+    sortOrder: 3,
   },
   {
     id: "scissors-beard",
@@ -41,7 +51,7 @@ export const CANONICAL_SERVICES: CatalogService[] = [
     priceLabel: "₪150",
     priceEstimate: 150,
     bookable: true,
-    sortOrder: 3,
+    sortOrder: 4,
   },
   {
     id: "beard",
@@ -51,7 +61,7 @@ export const CANONICAL_SERVICES: CatalogService[] = [
     priceLabel: "₪45–60",
     priceEstimate: 45,
     bookable: true,
-    sortOrder: 4,
+    sortOrder: 5,
   },
   {
     id: "kids",
@@ -61,7 +71,7 @@ export const CANONICAL_SERVICES: CatalogService[] = [
     priceLabel: "₪80",
     priceEstimate: 80,
     bookable: true,
-    sortOrder: 5,
+    sortOrder: 6,
   },
   {
     id: "home",
@@ -72,7 +82,7 @@ export const CANONICAL_SERVICES: CatalogService[] = [
     priceLabel: "בתיאום אישי",
     priceEstimate: null,
     bookable: false,
-    sortOrder: 6,
+    sortOrder: 7,
   },
   {
     id: "online",
@@ -83,7 +93,7 @@ export const CANONICAL_SERVICES: CatalogService[] = [
     priceLabel: "בתיאום",
     priceEstimate: null,
     bookable: false,
-    sortOrder: 7,
+    sortOrder: 8,
   },
 ];
 
