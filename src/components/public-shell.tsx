@@ -34,7 +34,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           נגישות
         </Link>
         <Link href="/privacy" className="inline-flex min-h-11 items-center px-2 underline underline-offset-4">
-          פרטיות
+          מדיניות פרטיות
         </Link>
         <Link href="/terms" className="inline-flex min-h-11 items-center px-2 underline underline-offset-4">
           תנאים וביטולים

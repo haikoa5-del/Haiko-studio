@@ -23,13 +23,11 @@
 
 ## מצב הדגמה
 
-ברירת המחדל היא `APP_MODE=mock`. בלי מפתחות של Google או Meta:
+`APP_MODE=mock` לא מכבה חיבור שכבר הוגדר. כל חיבור נבדק לפי המפתחות שלו:
 
-- הודעות הוואטסאפ נשמרות ב«יומן יוצא» (`/admin/outbox`)
-- בסימולטור (`/admin/simulator`) שולחים הודעה מדומה ובודקים את המענה האוטומטי
-- סנכרון היומן נרשם ביומן הסנכרון שבהגדרות, בלי לגעת ביומן אמיתי
-
-כדי לשלוח הודעות אמיתיות ולחבר יומן, עוברים ל-`APP_MODE=live` וממלאים את המפתחות.
+- בלי `WHATSAPP_TOKEN` ו-`WHATSAPP_PHONE_NUMBER_ID` ההודעות נשמרות ב«יומן יוצא» (`/admin/outbox`). ברגע שהמפתחות קיימים, הוואטסאפ נשלח באמת, גם אם `APP_MODE` עדיין `mock`.
+- בסימולטור (`/admin/simulator`) בודקים את המענה האוטומטי.
+- בלי `GOOGLE_CLIENT_ID` ו-`GOOGLE_CLIENT_SECRET` סנכרון היומן רק נרשם בהגדרות. כשהמפתחות קיימים, «חיבור יומן» פותח את Google והתורים נכתבים ליומן האמיתי, גם במצב הדגמה.
 
 ## הרצה מקומית
 
@@ -140,7 +138,7 @@ node scripts/ensure-provider.mjs && prisma generate && prisma db push --skip-gen
 
 1. היכנסו ל-[Google Cloud Console](https://console.cloud.google.com/) וצרו פרויקט, למשל `haiko-studio`.
 2. הפעילו את **Google Calendar API**.
-3. במסך OAuth consent screen בחרו External (או Internal אם זה Workspace שלכם), הוסיפו את המייל של חייקו כמשתמש בדיקה כל עוד האפליקציה ב-Testing, ומלאו שם אפליקציה ומייל תמיכה.
+3. במסך OAuth consent screen בחרו External (או Internal אם זה Workspace שלכם), הוסיפו את המייל של חייקו כמשתמש בדיקה כל עוד האפליקציה ב-Testing, ומלאו שם אפליקציה ומייל תמיכה. כתובת מדיניות הפרטיות: `https://הדומיין-שלכם/privacy`.
 4. ההרשאה הנדרשת: `https://www.googleapis.com/auth/calendar`.
 5. צרו **OAuth client ID** מסוג Web application.
 6. Authorized redirect URI:
