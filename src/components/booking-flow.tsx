@@ -502,7 +502,7 @@ export function BookingFlow({ services, today }: { services: ServiceCard[]; toda
             </a>
             <a
               className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-sage px-4 text-sm font-semibold text-cream"
-              href={waLink(`היי חייקו, קבעתי תור באתר HAIKO CUTS:\nשירות: ${service.name}\nקוד תור: ${done.code}`)}
+              href={waLink(`היי חייקו, קבעתי תור באתר ${business.name}:\nשירות: ${service.name}\nקוד תור: ${done.code}`)}
             >
               שלחו את הפרטים לחייקו
             </a>

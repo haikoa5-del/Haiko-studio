@@ -1,5 +1,5 @@
-import { Scissors } from "lucide-react";
-import { isMockMode } from "@/lib/business";
+import { business, isMockMode } from "@/lib/business";
+import { BrandLogo } from "@/components/brand-logo";
 import { login } from "./actions";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string }> }) {
@@ -9,11 +9,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10">
       <div className="rounded-card border border-line bg-paper p-6 shadow-card">
         <div className="mb-5 flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-cream">
-            <Scissors className="h-4 w-4" aria-hidden="true" />
-          </span>
+          <BrandLogo className="h-14 w-auto" />
           <div>
-            <p className="font-display text-xl">ניהול HAIKO CUTS</p>
+            <p className="font-display text-xl">ניהול {business.name}</p>
             <p className="text-xs font-semibold tracking-widest text-sage">היומן של חייקו</p>
           </div>
         </div>

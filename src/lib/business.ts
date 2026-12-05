@@ -1,5 +1,5 @@
 export const business = {
-  name: "HAIKO CUTS",
+  name: "HAIKO STUDIO",
   owner: "חייקו אטנאו",
   tagline: "מספרת גברים וילדים",
   hero:

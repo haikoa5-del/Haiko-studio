@@ -8,7 +8,7 @@ import { formatLongDate, formatTime } from "@/lib/time";
 import { sendSessionText } from "@/lib/whatsapp";
 
 const HOURS_TEXT = [
-  "שעות הפתיחה של HAIKO CUTS:",
+  `שעות הפתיחה של ${business.name}:`,
   "ראשון–חמישי 08:00–19:00 (הפסקה 13:00–15:00)",
   "שישי 08:00–13:00",
   "שבת סגור",
@@ -33,7 +33,7 @@ async function pricesText() {
     const duration = "bookable" in service && service.bookable === false ? service.priceLabel : `${service.priceLabel} · ${service.durationMin} דק׳`;
     return `• ${service.name} — ${duration}`;
   });
-  return [`המחירון של HAIKO CUTS (${business.paymentNote})`, ...rows, `לקביעת תור: ${baseUrl()}`].join("\n");
+  return [`המחירון של ${business.name} (${business.paymentNote})`, ...rows, `לקביעת תור: ${baseUrl()}`].join("\n");
 }
 
 async function cancelText(phone: string | null) {

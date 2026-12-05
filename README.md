@@ -1,4 +1,4 @@
-# HAIKO CUTS — קביעת תור וניהול לקוחות
+# HAIKO STUDIO — קביעת תור וניהול לקוחות
 
 מערכת לקביעת תור ולניהול הסטודיו של **חייקו אטנאו**, מספרת גברים וילדים ברמת גן.
 
@@ -138,7 +138,7 @@ node scripts/ensure-provider.mjs && prisma generate && prisma db push --skip-gen
 
 ### יצירת אפליקציית OAuth
 
-1. היכנסו ל-[Google Cloud Console](https://console.cloud.google.com/) וצרו פרויקט, למשל `haiko-cuts`.
+1. היכנסו ל-[Google Cloud Console](https://console.cloud.google.com/) וצרו פרויקט, למשל `haiko-studio`.
 2. הפעילו את **Google Calendar API**.
 3. במסך OAuth consent screen בחרו External (או Internal אם זה Workspace שלכם), הוסיפו את המייל של חייקו כמשתמש בדיקה כל עוד האפליקציה ב-Testing, ומלאו שם אפליקציה ומייל תמיכה.
 4. ההרשאה הנדרשת: `https://www.googleapis.com/auth/calendar`.
@@ -173,12 +173,12 @@ node scripts/ensure-provider.mjs && prisma generate && prisma db push --skip-gen
 
 ### תבניות לאישור
 
-צרו ב-WhatsApp Manager תבניות בעברית (`he`), קטגוריה Utility, עם השמות והטקסטים האלה. המספרים בסוגריים הם משתנים לפי הסדר.
+צרו ב-WhatsApp Manager תבניות בעברית (`he`), קטגוריה Utility, עם השמות והטקסטים האלה. המספרים בסוגריים הם משתנים לפי הסדר. אם תבנית כבר אושרה עם השם HAIKO CUTS, צריך לעדכן את הטקסט ל-HAIKO STUDIO ולשלוח אותה שוב לאישור.
 
 **`haiko_booking_confirmed`**
 
 ```
-שלום {{1}}, התור שלך ב-HAIKO CUTS נקבע.
+שלום {{1}}, התור שלך ב-HAIKO STUDIO נקבע.
 שירות: {{2}}
 תאריך: {{3}}
 שעה: {{4}}
@@ -191,7 +191,7 @@ node scripts/ensure-provider.mjs && prisma generate && prisma db push --skip-gen
 **`haiko_reminder_24h`**
 
 ```
-היי {{1}}, תזכורת מ-HAIKO CUTS.
+היי {{1}}, תזכורת מ-HAIKO STUDIO.
 מחר, {{2}}, יש לך תור: {{3}} בשעה {{4}}.
 נתראה מחר.
 ```
@@ -201,7 +201,7 @@ node scripts/ensure-provider.mjs && prisma generate && prisma db push --skip-gen
 **`haiko_reminder_2h`**
 
 ```
-היי {{1}}, תזכורת מ-HAIKO CUTS.
+היי {{1}}, תזכורת מ-HAIKO STUDIO.
 היום יש לך תור: {{2}} בשעה {{3}}.
 מחכים לך. אביגדור המאירי 25, רמת גן.
 ```
@@ -211,7 +211,7 @@ node scripts/ensure-provider.mjs && prisma generate && prisma db push --skip-gen
 **`haiko_booking_cancelled`**
 
 ```
-שלום {{1}}, התור ב-HAIKO CUTS ב-{{2}} בשעה {{3}} בוטל.
+שלום {{1}}, התור ב-HAIKO STUDIO ב-{{2}} בשעה {{3}} בוטל.
 לקביעת שעה חדשה: {{4}}
 ```
 
@@ -220,7 +220,7 @@ node scripts/ensure-provider.mjs && prisma generate && prisma db push --skip-gen
 **`haiko_booking_changed`**
 
 ```
-שלום {{1}}, התור ב-HAIKO CUTS עודכן.
+שלום {{1}}, התור ב-HAIKO STUDIO עודכן.
 שירות: {{2}}
 תאריך חדש: {{3}}
 שעה: {{4}}
