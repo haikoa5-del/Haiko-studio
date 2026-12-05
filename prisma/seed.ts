@@ -8,6 +8,7 @@ import { nowZoned, startOfWeek, ZONE } from "../src/lib/time";
 
 async function main() {
   await prepareSqlite();
+  // Upsert by stable id so a later build updates the same row. Includes תספורת מספריים.
   for (const service of CANONICAL_SERVICES) {
     await prisma.service.upsert({
       where: { id: service.id },
