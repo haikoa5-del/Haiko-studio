@@ -1,6 +1,5 @@
 import { createHmac } from "node:crypto";
 import { prisma } from "@/lib/db";
-import { isMockMode } from "@/lib/business";
 import { whatsappTo } from "@/lib/phone";
 import { WHATSAPP_TEMPLATES, sanitizeTemplateParam, type TemplateKey } from "@/lib/whatsapp-templates";
 
@@ -12,14 +11,14 @@ type SendInput = {
   customerId?: string | null;
 };
 
-function configured() {
+export function whatsappConfigured() {
   return Boolean(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID);
 }
 
 export async function sendTemplate(input: SendInput) {
   const spec = WHATSAPP_TEMPLATES[input.template];
   const preview = input.bodyPreview;
-  if (isMockMode() || !configured()) {
+  if (!whatsappConfigured()) {
     await prisma.message.create({
       data: {
         phone: input.to,
@@ -28,10 +27,10 @@ export async function sendTemplate(input: SendInput) {
         body: preview,
         kind: "template",
         template: spec.name,
-        status: isMockMode() ? "mock" : "skipped",
+        status: "mock",
       },
     });
-    return { ok: true, mode: isMockMode() ? "mock" : "unconfigured" } as const;
+    return { ok: true, mode: "mock" } as const;
   }
 
   const response = await fetch(
@@ -86,7 +85,7 @@ export async function sendSessionText(input: {
   customerId?: string | null;
   kind?: string;
 }) {
-  if (isMockMode() || !configured()) {
+  if (!whatsappConfigured()) {
     await prisma.message.create({
       data: {
         phone: input.to,
@@ -94,10 +93,10 @@ export async function sendSessionText(input: {
         direction: "out",
         body: input.body,
         kind: input.kind ?? "session",
-        status: isMockMode() ? "mock" : "skipped",
+        status: "mock",
       },
     });
-    return { ok: true, mode: isMockMode() ? "mock" : "unconfigured" } as const;
+    return { ok: true, mode: "mock" } as const;
   }
   const response = await fetch(
     `https://graph.facebook.com/v21.0/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`,

@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { baseUrl, isMockMode } from "@/lib/business";
 import { googleConfigured } from "@/lib/google";
+import { whatsappConfigured } from "@/lib/whatsapp";
 import { formatLongDate, formatTime } from "@/lib/time";
 
 export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ google?: string }> }) {
@@ -9,20 +10,19 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     prisma.googleConnection.findUnique({ where: { id: "owner" } }),
     prisma.syncLog.findMany({ orderBy: { createdAt: "desc" }, take: 12 }),
   ]);
-  const whatsappReady = Boolean(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID && process.env.WHATSAPP_APP_SECRET);
   return (
     <div className="space-y-4">
       <h1 className="font-display text-3xl">הגדרות</h1>
       {sp.google === "error" && <p className="rounded-xl bg-wood/10 px-3 py-2 text-sm text-wood">חיבור גוגל לא הושלם.</p>}
       {sp.google === "connected" && <p className="rounded-xl bg-sage/10 px-3 py-2 text-sm text-sage-deep">היומן חובר והסנכרון רץ.</p>}
-      {sp.google === "mock" && <p className="rounded-xl bg-sage/10 px-3 py-2 text-sm text-sage-deep">במצב הדגמה אין חיבור אמיתי לגוגל.</p>}
+      {sp.google === "unconfigured" && <p className="rounded-xl bg-wood/10 px-3 py-2 text-sm text-wood">חסרים מפתחות Google, אי אפשר לחבר יומן.</p>}
       <section className="grid gap-3 md:grid-cols-2">
         <article className="rounded-card border border-line bg-paper p-4 text-sm leading-7">
           <h2 className="font-display text-2xl">מצב מערכת</h2>
-          <p>מצב: {isMockMode() ? "הדגמה" : "אמת"}</p>
+          <p>מצב האתר: {isMockMode() ? "הדגמה" : "אמת"}</p>
           <p>כתובת האתר: <span dir="ltr">{baseUrl()}</span></p>
-          <p>וואטסאפ: {whatsappReady ? "מוגדר" : "לא מוגדר"}</p>
-          <p>מפתחות גוגל: {googleConfigured() ? "קיימים" : "חסרים"}</p>
+          <p>וואטסאפ: {whatsappConfigured() ? "שליחה אמיתית" : "לא מוגדר — ההודעות נשמרות ביומן היוצא"}</p>
+          <p>גוגל: {googleConfigured() ? "מפתחות קיימים — סנכרון אמיתי" : "חסרים מפתחות — סנכרון מדומה"}</p>
           <p>יומן מחובר: {connection ? "כן" : "לא"}</p>
           {connection?.lastSyncAt && (
             <p>

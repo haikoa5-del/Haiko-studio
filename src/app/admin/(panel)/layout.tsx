@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { business, isMockMode } from "@/lib/business";
+import { business } from "@/lib/business";
+import { googleConfigured } from "@/lib/google";
+import { whatsappConfigured } from "@/lib/whatsapp";
 import { prisma } from "@/lib/db";
 import { ensureCatalog } from "@/lib/catalog";
 import { AdminNav } from "@/components/admin/nav";
@@ -32,9 +34,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </header>
       <main id="main" className="mx-auto max-w-6xl space-y-4 px-4 py-5">
-        {isMockMode() && (
+        {(!whatsappConfigured() || !googleConfigured()) && (
           <p className="rounded-card border border-sage/30 bg-sage/10 px-4 py-3 text-sm text-sage-deep">
-            מצב הדגמה: הודעות וואטסאפ נשמרות ביומן היוצא, ואפשר לבדוק מענה אוטומטי בסימולטור. סנכרון גוגל מדומה ולא נוגע ביומן אמיתי.
+            {whatsappConfigured()
+              ? "וואטסאפ שולח הודעות אמיתיות."
+              : "וואטסאפ לא מוגדר: ההודעות נשמרות ביומן היוצא, ואפשר לבדוק מענה אוטומטי בסימולטור."}{" "}
+            {googleConfigured()
+              ? "יומן Google פועל לפי המפתחות שהוגדרו, גם כשהאתר במצב הדגמה."
+              : "אין מפתחות Google, והסנכרון מדומה."}
           </p>
         )}
         {children}

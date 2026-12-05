@@ -1,4 +1,6 @@
 import { business, isMockMode } from "@/lib/business";
+import { googleConfigured } from "@/lib/google";
+import { whatsappConfigured } from "@/lib/whatsapp";
 import { BrandLogo } from "@/components/brand-logo";
 import { login } from "./actions";
 
@@ -15,9 +17,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <p className="text-xs font-semibold tracking-widest text-sage">היומן של חייקו</p>
           </div>
         </div>
-        {isMockMode() && (
+        {(isMockMode() || !whatsappConfigured() || !googleConfigured()) && (
           <p className="mb-4 rounded-xl bg-sage/10 px-3 py-2 text-sm text-sage-deep">
-            מצב הדגמה. וואטסאפ ויומן גוגל לא נשלחים החוצה. הסיסמה היא זו שהוגדרה ב-ADMIN_PASSWORD.
+            {whatsappConfigured() ? "וואטסאפ שולח הודעות אמיתיות." : "וואטסאפ לא נשלח החוצה כל עוד אין מפתחות Meta."}{" "}
+            {googleConfigured() ? "יומן Google זמין לחיבור לפי המפתחות שהוגדרו." : "אין מפתחות Google, והסנכרון מדומה."}{" "}
+            הסיסמה היא זו שהוגדרה ב-ADMIN_PASSWORD.
           </p>
         )}
         <form action={login} className="space-y-3">

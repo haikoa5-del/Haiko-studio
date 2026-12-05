@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/db";
-import { isMockMode } from "@/lib/business";
 import {
   deleteGoogleEvent,
   ensureGoogleWatch,
@@ -19,15 +18,12 @@ export async function pushBookingToCalendar(bookingId: string) {
   });
   if (!booking) return;
   const label = `${booking.customer.name} · ${booking.service.name} · ${booking.publicCode}`;
-  if (isMockMode() || !googleConfigured()) {
+  if (!googleConfigured()) {
     await prisma.booking.update({
       where: { id: bookingId },
-      data: {
-        googleSyncStatus: isMockMode() ? "mock" : "unconfigured",
-        googleEventId: isMockMode() ? `mock-${bookingId}` : booking.googleEventId,
-      },
+      data: { googleSyncStatus: "unconfigured" },
     });
-    await log("upsert", `${label} (${isMockMode() ? "הדגמה, בלי יומן אמיתי" : "חסרים מפתחות Google"})`);
+    await log("upsert", `${label} (חסרים מפתחות Google)`);
     return;
   }
   const conn = await prisma.googleConnection.findUnique({ where: { id: "owner" } });
@@ -51,12 +47,12 @@ export async function pushBookingToCalendar(bookingId: string) {
 }
 
 export async function removeBookingFromCalendar(booking: { id: string; googleEventId: string | null; publicCode: string }) {
-  if (isMockMode() || !googleConfigured()) {
+  if (!googleConfigured()) {
     await prisma.booking.update({
       where: { id: booking.id },
-      data: { googleSyncStatus: isMockMode() ? "mock" : "unconfigured" },
+      data: { googleSyncStatus: "unconfigured" },
     });
-    await log("delete", `${booking.publicCode} (${isMockMode() ? "הדגמה" : "לא מוגדר"})`);
+    await log("delete", `${booking.publicCode} (חסרים מפתחות Google)`);
     return;
   }
   try {
@@ -70,9 +66,9 @@ export async function removeBookingFromCalendar(booking: { id: string; googleEve
 }
 
 export async function runCalendarSync() {
-  if (isMockMode() || !googleConfigured()) {
-    await log("poll", isMockMode() ? "סנכרון מדומה — אירועי גוגל לא נמשכים" : "חסרים מפתחות Google");
-    return { mode: isMockMode() ? "mock" : "unconfigured", imported: 0 };
+  if (!googleConfigured()) {
+    await log("poll", "חסרים מפתחות Google — הסנכרון לא רץ");
+    return { mode: "unconfigured", imported: 0 };
   }
   const conn = await prisma.googleConnection.findUnique({ where: { id: "owner" } });
   if (!conn) {
