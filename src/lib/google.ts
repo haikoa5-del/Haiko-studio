@@ -148,13 +148,13 @@ export async function upsertGoogleEvent(bookingId: string) {
   if (!conn) throw new Error("היומן לא מחובר");
   const cal = encodeURIComponent(conn.calendarId || "primary");
   const body = JSON.stringify({
-    summary: `תור — ${booking.customer.name} — ${booking.service.name}`,
+    summary: `${business.name} — ${booking.customer.name} — ${booking.service.name}`,
     location: business.address,
     description: [
       `טלפון: ${booking.customer.phone}`,
       `קוד: ${booking.publicCode}`,
       booking.notes ? `הערה: ${booking.notes}` : "",
-      "HAIKO CUTS",
+      business.name,
     ]
       .filter(Boolean)
       .join("\n"),

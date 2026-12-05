@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Scissors } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { isMockMode } from "@/lib/business";
+import { business, isMockMode } from "@/lib/business";
 import { prisma } from "@/lib/db";
 import { ensureCatalog } from "@/lib/catalog";
 import { AdminNav } from "@/components/admin/nav";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const dynamic = "force-dynamic";
 
@@ -18,11 +18,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3">
           <div className="flex items-center justify-between gap-3">
             <Link href="/" className="flex items-center gap-2">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-cream">
-                <Scissors className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <BrandLogo className="h-14 w-auto sm:h-16" />
               <span>
-                <span className="block font-display leading-none">HAIKO CUTS</span>
+                <span className="block font-display leading-none">{business.name}</span>
                 <span className="text-xs font-semibold tracking-widest text-sage">ניהול</span>
               </span>
             </Link>

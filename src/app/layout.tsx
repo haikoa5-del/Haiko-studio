@@ -16,10 +16,10 @@ const display = Frank_Ruhl_Libre({
 });
 
 export const metadata: Metadata = {
-  title: "HAIKO CUTS — קביעת תור",
-  description: "קביעת תור לסטודיו HAIKO CUTS של חייקו אטנאו — מספרת גברים וילדים ברמת גן. תשלום במקום.",
+  title: `${business.name} — קביעת תור`,
+  description: `קביעת תור לסטודיו ${business.name} של חייקו אטנאו — מספרת גברים וילדים ברמת גן. תשלום במקום.`,
   openGraph: {
-    title: "HAIKO CUTS",
+    title: business.name,
     description: "קביעת תור למספרת גברים וילדים ברמת גן.",
     images: ["/og.jpg"],
     locale: "he_IL",

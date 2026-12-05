@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { Lock, Scissors } from "lucide-react";
+import { Lock } from "lucide-react";
+import { business } from "@/lib/business";
+import { BrandLogo } from "@/components/brand-logo";
 
 export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh pb-safe">
       <header className="safe-top sticky top-0 z-30 border-b border-line bg-cream/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl flex-col gap-2 px-4 py-2 sm:h-16 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-3xl flex-col gap-2 px-4 py-2 sm:flex-row sm:items-center sm:justify-between">
           <Link href="/" className="flex min-h-11 items-center gap-2 text-right">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-cream">
-              <Scissors className="h-4 w-4" aria-hidden="true" />
-            </span>
+            <BrandLogo />
             <span>
-              <span className="block font-display text-base leading-none tracking-wide text-ink">HAIKO CUTS</span>
+              <span className="block font-display text-base leading-none tracking-wide text-ink sm:text-lg">{business.name}</span>
               <span className="mt-1 block text-xs font-semibold tracking-widest text-sage">MEN · KIDS</span>
             </span>
           </Link>

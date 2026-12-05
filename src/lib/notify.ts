@@ -14,7 +14,7 @@ export async function notifyBookingConfirmed(booking: FullBooking, token: string
   const time = formatTime(booking.startAt);
   const link = manageUrl(token);
   const preview = [
-    `שלום ${booking.customer.name}, התור שלך ב-HAIKO CUTS נקבע.`,
+    `שלום ${booking.customer.name}, התור שלך ב-${business.name} נקבע.`,
     `שירות: ${booking.service.name}`,
     `תאריך: ${when}`,
     `שעה: ${time}`,
@@ -35,7 +35,7 @@ export async function notifyBookingCancelled(booking: FullBooking) {
   const when = formatLongDate(booking.startAt);
   const time = formatTime(booking.startAt);
   const link = baseUrl();
-  const preview = `שלום ${booking.customer.name}, התור ב-HAIKO CUTS ב-${when} בשעה ${time} בוטל.\nלקביעת שעה חדשה: ${link}`;
+  const preview = `שלום ${booking.customer.name}, התור ב-${business.name} ב-${when} בשעה ${time} בוטל.\nלקביעת שעה חדשה: ${link}`;
   await sendTemplate({
     to: booking.customer.phone,
     customerId: booking.customerId,
@@ -49,7 +49,7 @@ export async function notifyBookingChanged(booking: FullBooking, token: string) 
   const when = formatLongDate(booking.startAt);
   const time = formatTime(booking.startAt);
   const link = manageUrl(token);
-  const preview = `שלום ${booking.customer.name}, התור ב-HAIKO CUTS עודכן.\nשירות: ${booking.service.name}\nתאריך חדש: ${when}\nשעה: ${time}\nלניהול התור: ${link}`;
+  const preview = `שלום ${booking.customer.name}, התור ב-${business.name} עודכן.\nשירות: ${booking.service.name}\nתאריך חדש: ${when}\nשעה: ${time}\nלניהול התור: ${link}`;
   await sendTemplate({
     to: booking.customer.phone,
     customerId: booking.customerId,
@@ -67,8 +67,8 @@ export async function notifyReminder(
   const time = formatTime(booking.startAt);
   const preview =
     which === "reminder24"
-      ? `היי ${booking.customer.name}, תזכורת מ-HAIKO CUTS.\nמחר, ${when}, יש לך תור: ${booking.service.name} בשעה ${time}.\nנתראה מחר.`
-      : `היי ${booking.customer.name}, תזכורת מ-HAIKO CUTS.\nהיום יש לך תור: ${booking.service.name} בשעה ${time}.\nמחכים לך. ${business.address}.`;
+      ? `היי ${booking.customer.name}, תזכורת מ-${business.name}.\nמחר, ${when}, יש לך תור: ${booking.service.name} בשעה ${time}.\nנתראה מחר.`
+      : `היי ${booking.customer.name}, תזכורת מ-${business.name}.\nהיום יש לך תור: ${booking.service.name} בשעה ${time}.\nמחכים לך. ${business.address}.`;
   const params =
     which === "reminder24"
       ? [booking.customer.name, when, booking.service.name, time]
